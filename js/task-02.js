@@ -1,9 +1,23 @@
-const countProps = function (obj) {
-  // Использование метода Object.keys() для получения массива всех ключей объекта.
-  // Затем возвращается длина этого массива, которая является количеством свойств.
-  return Object.keys(obj).length;
+const inventory = {
+  items: ['Knife', 'Gas mask'],
+  add(itemName) {
+    console.log(`Adding ${itemName} to inventory`);
+    this.items.push(itemName);
+  },
+  remove(itemName) {
+    console.log(`Removing ${itemName} from inventory`);
+    this.items = this.items.filter(item => item !== itemName);
+  },
 };
 
-console.log(countProps({})); // 0
-console.log(countProps({ name: 'Mango', age: 2 })); // 2
-console.log(countProps({ mail: 'poly@mail.com', isOnline: true, score: 500 })); // 3
+const invokeInventoryAction = function (itemName, action) {
+  console.log(`Invoking action on ${itemName}`);
+  action(itemName);
+};
+
+// Привязываем контекст this
+invokeInventoryAction('Medkit', inventory.add.bind(inventory));
+console.log(inventory.items); // ['Knife', 'Gas mask', 'Medkit']
+
+invokeInventoryAction('Gas mask', inventory.remove.bind(inventory));
+console.log(inventory.items); // ['Knife', 'Medkit']
