@@ -1,25 +1,29 @@
-const account = {
-  owner: 'Mango',
-  balance: 24000,
-  discount: 0.1,
-  orders: ['order-1', 'order-2', 'order-3'],
-  changeDiscount(value) {
-    this.discount = value;
-  },
-  showOrders() {
-    return this.orders;
-  },
-  addOrder(cost, order) {
-    this.balance -= cost;
-    this.orders.push(order);
-  },
+// Функция-конструктор Account
+// При вызове через new создаётся объект со свойствами login и email
+function Account({ login, email }) {
+  this.login = login;
+  this.email = email;
+}
+
+// Добавление метода getInfo в прототип Account
+// Этот метод будет доступен всем экземплярам Account
+Account.prototype.getInfo = function () {
+  console.log(`Login: ${this.login}, Email: ${this.email}`);
 };
 
-account.changeDiscount(0.15);
-console.log(account.discount); // 0.15
+// Проверка существования метода в прототипе
+console.log(Account.prototype.getInfo);
 
-console.table(account.showOrders()); // ['order-1', 'order-2', 'order-3']
+const mango = new Account({
+  login: 'Mangozedog',
+  email: 'mango@dog.woof',
+});
 
-account.addOrder(5000, 'order-4');
-console.log(account.balance); // 19000
-console.table(account.showOrders()); // ['order-1', 'order-2', 'order-3', 'order-4']
+mango.getInfo(); // Login: Mangozedog, Email: mango@dog.woof
+
+const poly = new Account({
+  login: 'Poly',
+  email: 'poly@mail.com',
+});
+
+poly.getInfo(); // Login: Poly, Email: poly@mail.com
