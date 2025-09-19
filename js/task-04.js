@@ -1,37 +1,15 @@
-class StringBuilder {
-  // Конструктор принимает строку и сохраняет её во внутреннее свойство _value
-  constructor(initialValue) {
-    this._value = initialValue;
-  }
+let counterValue = 0;
 
-  // Геттер для получения текущего значения строки
-  get value() {
-    return this._value;
-  }
+const valueEl = document.querySelector('#value');
+const decrementBtn = document.querySelector('[data-action="decrement"]');
+const incrementBtn = document.querySelector('[data-action="increment"]');
 
-  // Добавление строки в конец
-  append(str) {
-    this._value += str;
-  }
+decrementBtn.addEventListener('click', () => {
+  counterValue -= 1;
+  valueEl.textContent = counterValue;
+});
 
-  // Добавление строки в начало
-  prepend(str) {
-    this._value = str + this._value;
-  }
-
-  // Добавление строки и в начало, и в конец
-  pad(str) {
-    this._value = str + this._value + str;
-  }
-}
-
-const builder = new StringBuilder('.');
-
-builder.append('^');
-console.log(builder.value); // '.^'
-
-builder.prepend('^');
-console.log(builder.value); // '^.^'
-
-builder.pad('=');
-console.log(builder.value); // '=^.^='
+incrementBtn.addEventListener('click', () => {
+  counterValue += 1;
+  valueEl.textContent = counterValue;
+});

@@ -1,206 +1,301 @@
-# goit-js-hw-05
+# goit-js-hw-06
 
 # Критерии приема
 
-- Создан репозиторий `goit-js-hw-05`
-- При сдаче домашней работы есть ссылка на исходные файлы в репозитории
-- Каждое задание выполнено в отдельном файле с именем `task-номер_задания.js`.
-  Используй `<script type="module">` чтобы закрыть код задания в отдельной
-  области видимости и избежать конфликтов имен идентификаторов.
-- Имена переменных и функций понятные, описательные
-- Код отформатирован с помощью Prettier
+- Создан репозиторий `goit-js-hw-06`.
+- При сдаче домашней работы есть две ссылки: на исходные файлы и рабочую
+  страницу на `GitHub Pages`.
+- Задания выполнены строго по ТЗ (нельзя изменять исходный HTML задания).
+- При посещении живой страницы задания, в консоли нету ошибок и предупреждений.
+- Имена переменных и функций понятные, описательные.
+- Код отформатирован `Prettier`.
 
-# Задание 1
+## Стартовые файлы
 
-Напиши функцию-конструктор `Account`, которая создает объект со свойствами
-`login` и `email`. В `prototype` функции-конструктора добавь метод `getInfo()`,
-который выводит в консоль значения полей `login` и `email` объекта который его
-вызвал.
+[Скачай стартовые файлы](https://downgit.github.io/#/home?url=https://github.com/goitacademy/javascript-homework/tree/main/v2/06/src)
+с готовой разметкой и подключенными файлами скриптов для каждого задания.
+Скопируй их себе в проект.
 
-```js
-console.log(Account.prototype.getInfo); // function
+## Задание 1
 
-const mango = new Account({
-  login: 'Mangozedog',
-  email: 'mango@dog.woof',
-});
+В HTML есть список категорий `ul#categories`.
 
-mango.getInfo(); // Login: Mangozedog, Email: mango@dog.woof
-
-const poly = new Account({
-  login: 'Poly',
-  email: 'poly@mail.com',
-});
-
-poly.getInfo(); // Login: Poly, Email: poly@mail.com
+```html
+<ul id="categories">
+  <li class="item">
+    <h2>Animals</h2>
+    <ul>
+      <li>Cat</li>
+      <li>Hamster</li>
+      <li>Horse</li>
+      <li>Parrot</li>
+    </ul>
+  </li>
+  <li class="item">
+    <h2>Products</h2>
+    <ul>
+      <li>Bread</li>
+      <li>Prasley</li>
+      <li>Cheese</li>
+    </ul>
+  </li>
+  <li class="item">
+    <h2>Technologies</h2>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>React</li>
+      <li>Node.js</li>
+    </ul>
+  </li>
+</ul>
 ```
 
-# Задание 2
+Напиши скрипт который:
 
-Напиши класс `User` для создания пользователя со следующим свойствами:
+1. Посчитает и выведет в консоль количество категорий в `ul#categories`, то есть
+   элементов `li.item`.
+2. Для каждого элемента `li.item` в списке `ul#categories`, найдет и выведет в
+   консоль текст заголовка элемента (тега `<h2>`) и количество элементов в
+   категории (всех вложенных в него `<li>`).
 
-- `name` - строка
-- `age` - число
-- `followers` - число
+В результате, в консоли будут выведены такие сообщения.
 
-Добавь метод `getInfo()`, который, выводит строку:
-`User ${имя} is ${возраст} years old and has ${кол-во фоловеров} followers`
+```bash
+Number of categories: 3
 
-```js
-const mango = new User({
-  name: 'Mango',
-  age: 2,
-  followers: 20,
-});
+Category: Animals
+Elements: 4
 
-mango.getInfo(); // User Mango is 2 years old and has 20 followers
+Category: Products
+Elements: 3
 
-const poly = new User({
-  name: 'Poly',
-  age: 3,
-  followers: 17,
-});
-
-poly.getInfo(); // User Poly is 3 years old and has 17 followers
+Category: Technologies
+Elements: 5
 ```
 
-# Задание 3
+## Задание 2
 
-Напиши класс `Storage`, который будет создавать объекты для управления складом
-товаров. При вызове будет получать один аргумент - начальный массив товаров, и
-записывать его в свойство `items`.
+В HTML есть пустой список `ul#ingredients`.
 
-Добавь методы класса:
-
-- `getItems()` - возвращает массив текущих товаров
-- `addItem(item)` - получает новый товар и добавляет его к текущим
-- `removeItem(item)` - получет товар и, если он есть, удаляет его из текущих
-
-```js
-const storage = new Storage([
-  'Нанитоиды',
-  'Пролонгер',
-  'Железные жупи',
-  'Антигравитатор',
-]);
-
-const items = storage.getItems();
-console.table(items); // [ "Нанитоиды", "Пролонгер", "Железные жупи", "Антигравитатор" ]
-
-storage.addItem('Дроид');
-console.table(storage.items); // [ "Нанитоиды", "Пролонгер", "Железные жупи", "Антигравитатор", "Дроид" ]
-
-storage.removeItem('Пролонгер');
-console.table(storage.items); // [ "Нанитоиды", "Железные жупи", "Антигравитатор", "Дроид" ]
+```html
+<ul id="ingredients"></ul>
 ```
 
-# Задание 4
-
-Напиши класс `StringBuilder`. На вход он получает один параметр - строку,
-которую записывает в свойство `_value`.
-
-Добавь классу следующий функционал:
-
-- Геттер `value` - возвращает текущее значение поля `_value`
-- Метод `append(str)` - получает парметр str (строку) и добавляет ее в конец
-  `_value`
-- Метод `prepend(str)` - получает парметр str (строку) и добавляет ее в начало
-  value
-- Метод `pad(str)` - получает парметр str (строку) и добавляет ее в начало и в
-  конец `_value`
+В JavaScript есть массив строк.
 
 ```js
-const builder = new StringBuilder('.');
-
-builder.append('^');
-console.log(builder.value); // '.^'
-
-builder.prepend('^');
-console.log(builder.value); // '^.^'
-
-builder.pad('=');
-console.log(builder.value); // '=^.^='
+const ingredients = [
+  'Potatoes',
+  'Mushrooms',
+  'Garlic',
+  'Tomatos',
+  'Herbs',
+  'Condiments',
+];
 ```
 
-# Задание 5
+Напиши скрипт, который для каждого элемента массива `ingredients`:
 
-Напиши класс `Car` с указанными свойствами и методами.
+1. Создаст отдельный элемент `<li>`. Обзательно используй метод
+   `document.createElement()`.
+2. Добавит название ингредиента как его текстовое содержимое.
+3. Добавит элементу класс `item`.
+4. После чего вставит все `<li>` за одну операцию в список `ul.ingredients`.
+
+## Задание 3
+
+Напиши скрипт для создания галереи изображений по массиву данных. В HTML есть
+список `ul.gallery`.
+
+```html
+<ul class="gallery"></ul>
+```
+
+Используй массив объектов `images` для создания элементов `<img>` вложенных в
+`<li>`. Для создания разметки используй шаблонные строки и метод
+`insertAdjacentHTML()`.
+
+- Все элементы галереи должны добавляться в DOM за одну операцию вставки.
+- Добавь минимальное оформление галереи флексбоксами или гридами через CSS
+  классы.
 
 ```js
-class Car {
-  /*
-   * Добавь статический метод `getSpecs(car)`,
-   * который принимает объект-машину как параметр и выводит
-   * в консоль значения свойств maxSpeed, speed, isOn, distance и price.
-   */
+const images = [
+  {
+    url: 'https://images.pexels.com/photos/140134/pexels-photo-140134.jpeg?dpr=2&h=750&w=1260',
+    alt: 'White and Black Long Fur Cat',
+  },
+  {
+    url: 'https://images.pexels.com/photos/213399/pexels-photo-213399.jpeg?dpr=2&h=750&w=1260',
+    alt: 'Orange and White Koi Fish Near Yellow Koi Fish',
+  },
+  {
+    url: 'https://images.pexels.com/photos/219943/pexels-photo-219943.jpeg?dpr=2&h=750&w=1260',
+    alt: 'Group of Horses Running',
+  },
+];
+```
 
-  /*
-   * Конструктор получает объект настроек.
-   *
-   * Добавь свойства будущеего экземпляра класса:
-   *  speed - текущая скорость, изначально 0
-   *  price - цена автомобиля
-   *  maxSpeed - максимальная скорость
-   *  isOn - заведен ли автомобиль, значения true или false. Изначально false
-   *  distance - общий киллометраж, изначально 0
-   */
-  constructor() {}
+## Задание 4
 
-  /*
-   * Добавь геттер и сеттер для свойства price,
-   * который будет работать с свойством цены автомобиля.
-   */
+Счетчик состоит из спана и кнопок, которые, при клике, должны увеличивать и
+уменьшать его значение на единицу.
 
-  /*
-   * Добавь код для того чтобы завести автомобиль
-   * Записывает в свойство isOn значение true
-   */
-  turnOn() {}
+```html
+<div id="counter">
+  <button type="button" data-action="decrement">-1</button>
+  <span id="value">0</span>
+  <button type="button" data-action="increment">+1</button>
+</div>
+```
 
-  /*
-   * Добавь код для того чтобы заглушить автомобиль
-   * Записывает в свойство isOn значение false,
-   * и сбрасывает текущую скорость в 0
-   */
-  turnOff() {}
+- Создай переменную `counterValue` в которой будет храниться текущее значение
+  счетчика и инициализируй её значением `0`.
+- Добавь слушатели кликов на кнопки, внутри которых увеличивай или уменьшай
+  значение счтетчика.
+- Обновляй интерфейс новым значением переменной `counterValue`.
 
-  /*
-   * Добавялет к свойству speed полученное значение,
-   * при условии что результирующая скорость
-   * не больше чем значение свойства maxSpeed
-   */
-  accelerate(value) {}
+## Задание 5
 
-  /*
-   * Отнимает от свойства speed полученное значение,
-   * при условии что результирующая скорость не меньше нуля
-   */
-  decelerate(value) {}
+Напиши скрипт который, при наборе текста в инпуте `input#name-input` (событие
+`input`), подставляет его текущее значение в `span#name-output`. Если инпут
+пустой, в спане должна отображаться строка `"Anonymous"`.
 
-  /*
-   * Добавляет в поле distance киллометраж (hours * speed),
-   * но только в том случае если машина заведена!
-   */
-  drive(hours) {}
+```html
+<input type="text" id="name-input" placeholder="Please enter your name" />
+<h1>Hello, <span id="name-output">Anonymous</span>!</h1>
+```
+
+## Задание 6
+
+Напиши скрипт, который при потере фокуса на инпуте (событие `blur`), проверяет
+его содержимое на правильное количество введённых символов.
+
+```html
+<input
+  type="text"
+  id="validation-input"
+  data-length="6"
+  placeholder="Please enter 6 symbols"
+/>
+```
+
+- Сколько символов должно быть в инпуте, указывается в его атрибуте
+  `data-length`.
+- Если введено подходящее количество символов, то `border` инпута становится
+  зелёным, если неправильное - красным.
+
+Для добавления стилей, используй CSS-классы `valid` и `invalid`, которые мы уже
+добавили в исходные файлы задания.
+
+```css
+#validation-input {
+  border: 3px solid #bdbdbd;
 }
 
-const mustang = new Car({ maxSpeed: 200, price: 2000 });
+#validation-input.valid {
+  border-color: #4caf50;
+}
 
-mustang.turnOn();
-mustang.accelerate(50);
-mustang.drive(2);
-
-Car.getSpecs(mustang);
-// maxSpeed: 200, speed: 50, isOn: true, distance: 100, price: 2000
-
-mustang.decelerate(20);
-mustang.drive(1);
-mustang.turnOff();
-
-Car.getSpecs(mustang);
-// maxSpeed: 200, speed: 0, isOn: false, distance: 130, price: 2000
-
-console.log(mustang.price); // 2000
-mustang.price = 4000;
-console.log(mustang.price); // 4000
+#validation-input.invalid {
+  border-color: #f44336;
+}
 ```
+
+## Задание 7
+
+Напиши скрипт, который реагирует на изменение значения `input#font-size-control`
+(событие `input`) и изменяет инлайн-стиль `span#text` обновляя свойство
+`font-size`. В результате при перетаскивании ползунка будет меняться размер
+текста.
+
+```html
+<input id="font-size-control" type="range" min="16" max="96" />
+<br />
+<span id="text">Abracadabra!</span>
+```
+
+## Задание 8
+
+Напиши скрипт управления формой логина.
+
+```html
+<form class="login-form">
+  <label>
+    Email
+    <input type="email" name="email" />
+  </label>
+  <label>
+    Password
+    <input type="password" name="password" />
+  </label>
+  <button type="submit">Login</button>
+</form>
+```
+
+1. Обработка отправки формы `form.login-form` должна быть по событию `submit`.
+2. При отправке формы страница не должна перезагружаться.
+3. Если в форме есть незаполненные поля, выводи `alert` с предупреждением о том,
+   что все поля должны быть заполнены.
+4. Если пользователь заполнил все поля и отправил форму, собери значения полей в
+   объект, где имя поля будет именем свойства, а значение поля - значением
+   свойства. Для доступа к элементам формы используй свойство `elements`.
+5. Выведи объект с введенными данными в консоль и очисти значения полей формы
+   методом `reset`.
+
+## Задание 9
+
+Напиши скрипт, который изменяет цвета фона элемента `<body>` через инлайн-стиль
+при клике на `button.change-color` и выводит значение цвета в `span.color`.
+
+```html
+<div class="widget">
+  <p>Background color: <span class="color">-</span></p>
+  <button type="button" class="change-color">Change color</button>
+</div>
+```
+
+Для генерации случайного цвета используй функцию `getRandomHexColor`.
+
+```js
+function getRandomHexColor() {
+  return `#${Math.floor(Math.random() * 16777215).toString(16)}`;
+}
+```
+
+## Задание 10 (выполнять не обязательно)
+
+Напиши скрипт создания и очистки коллекции элементов. Пользователь вводит
+количество элементов в `input` и нажимает кнопку `Создать`, после чего
+рендерится коллекция. При нажатии на кнопку `Очистить`, коллекция элементов
+очищается.
+
+```html
+<div id="controls">
+  <input type="number" min="1" max="100" step="1" />
+  <button type="button" data-create>Create</button>
+  <button type="button" data-destroy>Destroy</button>
+</div>
+
+<div id="boxes"></div>
+```
+
+Создай функцию `createBoxes(amount)`, которая принимает один параметр - число.
+Функция создает столько `<div>`, сколько указано в `amount` и добавляет их в
+`div#boxes`.
+
+1. Размеры самого первого `<div>` - 30px на 30px.
+2. Каждый элемент после первого, должен быть шире и выше предыдущего на 10px.
+3. Все элементы должены иметь случайный цвет фона в формате HEX. Используй
+   готовую функцию `getRandomHexColor` для получения цвета.
+
+```js
+function getRandomHexColor() {
+  return `#${Math.floor(Math.random() * 16777215).toString(16)}`;
+}
+```
+
+Создай функцию `destroyBoxes()`, которая очищает содержимое `div#boxes`, тем
+самым удаляя все созданные элементы.

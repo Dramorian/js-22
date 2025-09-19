@@ -1,39 +1,23 @@
-class Storage {
-  constructor(items) {
-    this.items = items;
-  }
+const images = [
+  {
+    url: 'https://images.pexels.com/photos/140134/pexels-photo-140134.jpeg?dpr=2&h=750&w=1260',
+    alt: 'White and Black Long Fur Cat',
+  },
+  {
+    url: 'https://images.pexels.com/photos/213399/pexels-photo-213399.jpeg?dpr=2&h=750&w=1260',
+    alt: 'Orange and White Koi Fish Near Yellow Koi Fish',
+  },
+  {
+    url: 'https://images.pexels.com/photos/219943/pexels-photo-219943.jpeg?dpr=2&h=750&w=1260',
+    alt: 'Group of Horses Running',
+  },
+];
 
-  // Возвращение всех товаров
-  getItems() {
-    return this.items;
-  }
+const gallery = document.querySelector('.gallery');
 
-  // Добавление нового товара
-  addItem(item) {
-    this.items.push(item);
-  }
+// Создание разметки для всех элементов
+const markup = images
+  .map(({ url, alt }) => `<li><img src="${url}" alt="${alt}" width="300"></li>`)
+  .join('');
 
-  // Удаление товара, если он есть в массиве
-  removeItem(item) {
-    this.items = this.items.filter(element => element !== item);
-  }
-}
-
-const storage = new Storage([
-  'Нанитоиды',
-  'Пролонгер',
-  'Железные жупи',
-  'Антигравитатор',
-]);
-
-const items = storage.getItems();
-console.table(items);
-// ["Нанитоиды", "Пролонгер", "Железные жупи", "Антигравитатор"]
-
-storage.addItem('Дроид');
-console.table(storage.items);
-// ["Нанитоиды", "Пролонгер", "Железные жупи", "Антигравитатор", "Дроид"]
-
-storage.removeItem('Пролонгер');
-console.table(storage.items);
-// ["Нанитоиды", "Железные жупи", "Антигравитатор", "Дроид"]
+gallery.insertAdjacentHTML('beforeend', markup);

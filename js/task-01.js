@@ -1,29 +1,17 @@
-// Функция-конструктор Account
-// При вызове через new создаётся объект со свойствами login и email
-function Account({ login, email }) {
-  this.login = login;
-  this.email = email;
-}
+// Находим все элементы li с классом item внутри ul#categories
+const categories = document.querySelectorAll('#categories .item');
 
-// Добавление метода getInfo в прототип Account
-// Этот метод будет доступен всем экземплярам Account
-Account.prototype.getInfo = function () {
-  console.log(`Login: ${this.login}, Email: ${this.email}`);
-};
+// Вывод количества категорий
+console.log('Number of categories:', categories.length);
 
-// Проверка существования метода в прототипе
-console.log(Account.prototype.getInfo);
+// Перебор всех категорий
+categories.forEach(item => {
+  // Поиск заголовка <h2>
+  const categoryTitle = item.querySelector('h2').textContent;
 
-const mango = new Account({
-  login: 'Mangozedog',
-  email: 'mango@dog.woof',
+  // Поиск вложенного списка и подсчёт количества <li>
+  const elementsCount = item.querySelectorAll('ul li').length;
+
+  console.log(`Category: ${categoryTitle}`);
+  console.log(`Elements: ${elementsCount}`);
 });
-
-mango.getInfo(); // Login: Mangozedog, Email: mango@dog.woof
-
-const poly = new Account({
-  login: 'Poly',
-  email: 'poly@mail.com',
-});
-
-poly.getInfo(); // Login: Poly, Email: poly@mail.com
